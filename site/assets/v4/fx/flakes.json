@@ -1,0 +1,216 @@
+{
+  "name": "snow-letters-v2-flakes",
+  "version": 2,
+  "image": "flakes.webp",
+  "format": "RGBA8888",
+  "width": 640,
+  "height": 800,
+  "columns": 4,
+  "rows": 5,
+  "cell": 160,
+  "padding": 8,
+  "background": "transparent",
+  "count": 20,
+  "flakes": [
+    {
+      "index": 0,
+      "name": "dendrite-fern",
+      "type": "dendrite",
+      "label": "霜蕨",
+      "description": "Feathery fern dendrite",
+      "x": 0,
+      "y": 0,
+      "size": 160
+    },
+    {
+      "index": 1,
+      "name": "dendrite-lace",
+      "type": "dendrite",
+      "label": "蕾丝枝",
+      "description": "Open lace dendrite",
+      "x": 160,
+      "y": 0,
+      "size": 160
+    },
+    {
+      "index": 2,
+      "name": "dendrite-broad",
+      "type": "dendrite",
+      "label": "华盖枝",
+      "description": "Broad-armed dendrite",
+      "x": 320,
+      "y": 0,
+      "size": 160
+    },
+    {
+      "index": 3,
+      "name": "dendrite-willow",
+      "type": "dendrite",
+      "label": "柳叶枝",
+      "description": "Willow dendrite",
+      "x": 480,
+      "y": 0,
+      "size": 160
+    },
+    {
+      "index": 4,
+      "name": "stellar-classic",
+      "type": "stellar",
+      "label": "星枝",
+      "description": "Slender stellar crystal",
+      "x": 0,
+      "y": 160,
+      "size": 160
+    },
+    {
+      "index": 5,
+      "name": "stellar-crown",
+      "type": "stellar",
+      "label": "三叉星冠",
+      "description": "Trident crown star",
+      "x": 160,
+      "y": 160,
+      "size": 160
+    },
+    {
+      "index": 6,
+      "name": "stellar-lance",
+      "type": "stellar",
+      "label": "冰刃星",
+      "description": "Lanceolate blade star",
+      "x": 320,
+      "y": 160,
+      "size": 160
+    },
+    {
+      "index": 7,
+      "name": "stellar-twelve",
+      "type": "stellar",
+      "label": "十二枝星",
+      "description": "Twelve-ray star",
+      "x": 480,
+      "y": 160,
+      "size": 160
+    },
+    {
+      "index": 8,
+      "name": "plate-classic",
+      "type": "plate",
+      "label": "六角晶盘",
+      "description": "Classic hexagonal plate",
+      "x": 0,
+      "y": 320,
+      "size": 160
+    },
+    {
+      "index": 9,
+      "name": "plate-sectored",
+      "type": "plate",
+      "label": "扇区冰盘",
+      "description": "Sectored growth plate",
+      "x": 160,
+      "y": 320,
+      "size": 160
+    },
+    {
+      "index": 10,
+      "name": "plate-hollow",
+      "type": "plate",
+      "label": "镂空星盘",
+      "description": "Openwork pierced plate",
+      "x": 320,
+      "y": 320,
+      "size": 160
+    },
+    {
+      "index": 11,
+      "name": "plate-bloom",
+      "type": "plate",
+      "label": "六瓣霜盘",
+      "description": "Scalloped bloom plate",
+      "x": 480,
+      "y": 320,
+      "size": 160
+    },
+    {
+      "index": 12,
+      "name": "prism-star",
+      "type": "prism",
+      "label": "长棱星",
+      "description": "Faceted prism star",
+      "x": 0,
+      "y": 480,
+      "size": 160
+    },
+    {
+      "index": 13,
+      "name": "prism-column",
+      "type": "prism",
+      "label": "双帽棱柱",
+      "description": "Capped prism column",
+      "x": 160,
+      "y": 480,
+      "size": 160
+    },
+    {
+      "index": 14,
+      "name": "prism-arrow",
+      "type": "prism",
+      "label": "箭镞棱晶",
+      "description": "Arrowhead prism star",
+      "x": 320,
+      "y": 480,
+      "size": 160
+    },
+    {
+      "index": 15,
+      "name": "prism-ribbon",
+      "type": "prism",
+      "label": "三棱交辉",
+      "description": "Crossed prism ribbons",
+      "x": 480,
+      "y": 480,
+      "size": 160
+    },
+    {
+      "index": 16,
+      "name": "bokeh-sixfold",
+      "type": "bokeh",
+      "label": "失焦六出",
+      "description": "Soft-focus sixfold bokeh crystal",
+      "x": 0,
+      "y": 640,
+      "size": 160
+    },
+    {
+      "index": 17,
+      "name": "bokeh-chroma",
+      "type": "bokeh",
+      "label": "彩晕冰晶",
+      "description": "Dispersive bokeh crystal with lens orbs",
+      "x": 160,
+      "y": 640,
+      "size": 160
+    },
+    {
+      "index": 18,
+      "name": "dust-shards",
+      "type": "dust",
+      "label": "风屑",
+      "description": "Wind-swept crystal slivers and glints",
+      "x": 320,
+      "y": 640,
+      "size": 160
+    },
+    {
+      "index": 19,
+      "name": "dust-cluster",
+      "type": "dust",
+      "label": "碎晶星旋",
+      "description": "Jewel-core snow-burst with spiral dust arms",
+      "x": 480,
+      "y": 640,
+      "size": 160
+    }
+  ]
+}

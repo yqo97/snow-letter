@@ -1,0 +1,43 @@
+{
+  "version": "v4",
+  "style": "collapsed snow basin: rise -> sag -> hollow, painted 2D, moon from upper-right",
+  "states": [
+    "rise",
+    "collapsed"
+  ],
+  "items": {
+    "mound-1": {
+      "tier": "NOT YET",
+      "width": 1400,
+      "height": 520,
+      "rise": "mound-1-rise.webp",
+      "collapsed": "mound-1.webp",
+      "riseBytes": 16582,
+      "collapsedBytes": 18492,
+      "suggestedDisplayWidthPx": 560,
+      "style": "v4 collapsed snow basin"
+    },
+    "mound-2": {
+      "tier": "CLOSER",
+      "width": 1400,
+      "height": 520,
+      "rise": "mound-2-rise.webp",
+      "collapsed": "mound-2.webp",
+      "riseBytes": 17216,
+      "collapsedBytes": 20794,
+      "suggestedDisplayWidthPx": 590,
+      "style": "v4 collapsed snow basin"
+    },
+    "mound-3": {
+      "tier": "ALMOST",
+      "width": 1400,
+      "height": 520,
+      "rise": "mound-3-rise.webp",
+      "collapsed": "mound-3.webp",
+      "riseBytes": 19142,
+      "collapsedBytes": 22592,
+      "suggestedDisplayWidthPx": 600,
+      "style": "v4 collapsed snow basin"
+    }
+  }
+}

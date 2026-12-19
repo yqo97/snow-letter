@@ -3,37 +3,85 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#050b18">
+  <meta name="theme-color" content="#040b17">
   <meta name="color-scheme" content="dark">
   <title>雪夜来信</title>
   <meta name="description" content="雪落给所有人，这句话只落在你的屏幕里。">
   <meta property="og:title" content="雪夜来信">
   <meta property="og:description" content="一场只落在你屏幕里的雪。">
   <meta property="og:type" content="website">
+  <meta name="version" content="4.1.0">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="css/main.css">
+  <link rel="preload" as="image" href="assets/v4/fx/flakes.webp" type="image/webp">
+  <link rel="stylesheet" href="assets/v4/fonts/fonts.css">
+  <link rel="stylesheet" href="v4/css/main.css">
+  <link rel="stylesheet" href="v4/css/gate.css">
+  <script src="v4/js/gate.js"></script>
 </head>
-<body data-view="boot">
-  <div id="app" class="app">
-    <!-- 背景：由 JS 按场景切换；竖屏与横屏各一张 -->
-    <div id="bg-layer" class="bg-layer" aria-hidden="true">
-      <img id="bg-portrait" class="bg-img bg-img--portrait" alt="" decoding="async">
-      <img id="bg-landscape" class="bg-img bg-img--landscape" alt="" decoding="async">
-    </div>
-    <div class="bg-grade" aria-hidden="true"></div>
-    <div class="bg-vignette" aria-hidden="true"></div>
+<body data-mode="boot" data-phase="boot" class="gate-locked">
+  <!-- 入夜暗语门：未解锁前应用不启动、不可聚焦；同标签页内刷新 / 重试免重输 -->
+  <div id="gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" aria-describedby="gate-lead">
+    <picture class="gate__scene" aria-hidden="true">
+      <source media="(orientation: portrait)" srcset="assets/v4/img/bg-miss-portrait.webp">
+      <img src="assets/v4/img/bg-miss-landscape.webp" alt="" decoding="async" fetchpriority="high">
+    </picture>
+    <div class="gate__shade" aria-hidden="true"></div>
+    <div class="gate__drift" aria-hidden="true"></div>
+    <section class="gate__card">
+      <div class="gate__brand" aria-label="雪夜来信 SNOW LETTER">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round">
+            <path d="M16 3v36M4.7 9.5l22.6 13M27.3 9.5L4.7 22.5"/>
+            <path d="M16 7l-2.6-2.4M16 7l2.6-2.4M16 25l-2.6 2.4M16 25l2.6 2.4M8.8 12.4l-3.4-.7M8.8 12.4l-.8-3.3M23.2 19.6l3.4.7M23.2 19.6l.8 3.3M23.2 12.4l3.4-.7M23.2 12.4l.8-3.3M8.8 19.6l-3.4.7M8.8 19.6l-.8 3.3"/>
+            <circle cx="16" cy="16" r="1.7" fill="currentColor" stroke="none"/>
+          </g>
+        </svg>
+        <div class="gate__brand-words">
+          <span class="gate__brand-cn">雪夜来信</span>
+          <span class="gate__brand-en">SNOW LETTER</span>
+        </div>
+      </div>
+      <p class="gate__eyebrow" aria-hidden="true">A LETTER FOR YOU ALONE</p>
+      <h1 id="gate-title" class="gate__title">这封信，<br>只写给一个人</h1>
+      <p id="gate-lead" class="gate__lead">雪落之前，先对一对只有你知道的暗语。</p>
+      <form id="gate-form" class="gate__form" novalidate>
+        <label class="gate__label" for="gate-input">四位数字暗语</label>
+        <div class="gate__row">
+          <input id="gate-input" class="gate__input" type="password" name="passcode" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="····" aria-describedby="gate-error" required>
+          <button id="gate-submit" class="gate__submit" type="submit" aria-label="推门进入雪夜来信">推门</button>
+        </div>
+        <p id="gate-error" class="gate__error" role="alert" aria-live="assertive"></p>
+      </form>
+      <p class="gate__note">关掉这个标签页，雪会重新落锁。</p>
+    </section>
+  </div>
 
-    <!-- 雪花、雪堆消融粒子与涟漪统一由 2D canvas 绘制 -->
-    <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+  <div id="app" class="app" inert aria-hidden="true">
+    <!-- 背景：深蓝冬夜；失败与表白各一组横竖构图，由 CSS 媒体查询二选一 -->
+    <div class="backdrops" aria-hidden="true">
+      <picture class="backdrop backdrop--miss">
+        <source media="(orientation: portrait)" srcset="assets/v4/img/bg-miss-portrait.webp">
+        <img src="assets/v4/img/bg-miss-landscape.webp" alt="" decoding="async" fetchpriority="high">
+      </picture>
+      <picture class="backdrop backdrop--love">
+        <source media="(orientation: portrait)" srcset="assets/v4/img/bg-love-portrait.webp">
+        <img src="assets/v4/img/bg-love-landscape.webp" alt="" decoding="async" fetchpriority="high">
+      </picture>
+    </div>
+    <div class="grade" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- 远景 / 中景落雪：在内容之后；近景柔焦另用一张薄层，只画少量大颗雪片，落在内容之前 -->
+    <canvas id="snow-canvas" class="canvas canvas--snow" aria-hidden="true"></canvas>
 
     <header id="topbar" class="topbar">
       <div class="brand" aria-label="雪夜来信 SNOW LETTER">
         <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
-          <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
-            <path d="M16 3v26M4.7 9.5l22.6 13M27.3 9.5L4.7 22.5"/>
+          <g fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round">
+            <path d="M16 3v36M4.7 9.5l22.6 13M27.3 9.5L4.7 22.5"/>
             <path d="M16 7l-2.6-2.4M16 7l2.6-2.4M16 25l-2.6 2.4M16 25l2.6 2.4M8.8 12.4l-3.4-.7M8.8 12.4l-.8-3.3M23.2 19.6l3.4.7M23.2 19.6l.8 3.3M23.2 12.4l3.4-.7M23.2 12.4l.8-3.3M8.8 19.6l-3.4.7M8.8 19.6l-.8 3.3"/>
-            <circle cx="16" cy="16" r="1.8" fill="currentColor" stroke="none"/>
+            <circle cx="16" cy="16" r="1.7" fill="currentColor" stroke="none"/>
           </g>
         </svg>
         <div class="brand__words">
@@ -42,172 +90,312 @@
         </div>
       </div>
 
-      <button id="sound-btn" class="sound-btn is-locked" type="button" aria-label="轻触开启声音">
-        <span class="sound-btn__orb" aria-hidden="true">
-          <svg class="sound-btn__note" viewBox="0 0 24 24" fill="none">
-            <path d="M9.5 17.2V6.3l8.7-1.8v10.7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <ellipse cx="7.3" cy="17.4" rx="2.4" ry="1.8" fill="currentColor"/>
-            <ellipse cx="16" cy="15.5" rx="2.4" ry="1.8" fill="currentColor"/>
-            <path d="M12.2 4.7c2.6.3 4.4 1.2 5.2 2.6" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".55"/>
+      <button id="sound-btn" class="sound" type="button" data-state="loading" aria-pressed="true" aria-label="开启雪声">
+        <span class="sound__orb" aria-hidden="true">
+          <svg class="sound__wave" viewBox="0 0 24 24" fill="none">
+            <path d="M4 10.2c1.4-1.1 2.8-1.1 4.2 0s2.8 1.1 4.2 0 2.8-1.1 4.2 0 2.8 1.1 4.2 0" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" opacity=".64"/>
+            <path d="M4 14.4c1.4-1.1 2.8-1.1 4.2 0s2.8 1.1 4.2 0 2.8-1.1 4.2 0 2.8 1.1 4.2 0" stroke="currentColor" stroke-width="1.05" stroke-linecap="round"/>
           </svg>
-          <span class="sound-btn__bars"><i></i><i></i><i></i><i></i></span>
+          <span class="sound__bars"><i></i><i></i><i></i><i></i></span>
+          <span class="sound__mute" aria-hidden="true"></span>
         </span>
-        <span class="sound-btn__label" id="sound-label">轻触开启声音</span>
+        <span class="sound__label" id="sound-label">听雪</span>
       </button>
     </header>
 
     <main id="stage-root" class="stage-root">
-      <!-- 结果一：没有表白页面（三档同一流程） -->
-      <section id="miss-scene" class="scene miss-scene" hidden aria-label="雪夜来信 · 雪夜">
-        <canvas id="letter-canvas" class="letter-canvas" aria-hidden="true"></canvas>
-        <canvas id="pile-canvas" class="pile-canvas" aria-hidden="true"></canvas>
-        <div id="pile-anchor" class="pile-anchor" aria-hidden="true"></div>
-        <div class="miss-residue" id="miss-residue" aria-hidden="true"></div>
+      <!-- 没有表白页：字母坠成一句悬而未落的话，再化为雪，堆起，透亮，消融，留下雪地里的印记。 -->
+      <section id="miss-scene" class="scene miss-scene" hidden aria-label="雪夜来信 · 雪还没落到这里">
+        <canvas id="mound-canvas" class="canvas canvas--mound" aria-hidden="true"></canvas>
+        <canvas id="fx-canvas" class="canvas canvas--fx" aria-hidden="true"></canvas>
+        <p id="miss-eyebrow" class="miss-eyebrow" aria-hidden="true">A LETTER YET TO ARRIVE</p>
+        <p id="miss-sr" class="sr-only" aria-live="polite"></p>
 
-        <div class="cta-wrap" id="cta-wrap">
-          <span class="cta-ornament" aria-hidden="true">
-            <i></i><b></b><i></i>
+        <button id="retry-guide" class="retry-guide" type="button" hidden aria-label="雪还没落到这里，再等一场吧。轻触雪花，让雪重新落下">
+          <span class="retry-visual" aria-hidden="true">
+            <span class="retry-imprint"></span>
+            <span class="retry-imprint retry-imprint--wide"></span>
+            <span class="retry-bloom"></span>
+            <svg class="retry-svg" viewBox="0 0 200 200" role="presentation">
+              <defs>
+                <radialGradient id="rgHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#eaf8ff" stop-opacity=".28"/>
+                  <stop offset=".48" stop-color="#a5d5ff" stop-opacity=".11"/>
+                  <stop offset="1" stop-color="#6ca7e0" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="rgStroke" x1=".15" y1="0" x2=".85" y2="1">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity=".94"/>
+                  <stop offset=".48" stop-color="#c4e5ff" stop-opacity=".74"/>
+                  <stop offset="1" stop-color="#6fa5d8" stop-opacity=".32"/>
+                </linearGradient>
+                <linearGradient id="rgArrow" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity=".96"/>
+                  <stop offset=".6" stop-color="#d3edff" stop-opacity=".88"/>
+                  <stop offset="1" stop-color="#8fc2ef" stop-opacity=".62"/>
+                </linearGradient>
+              </defs>
+              <circle cx="100" cy="100" r="97" fill="url(#rgHalo)" class="retry-halo"/>
+              <g class="retry-rot retry-rot--outer">
+                <circle cx="100" cy="100" r="91" fill="none" stroke="url(#rgStroke)" stroke-width=".8" stroke-dasharray="1 7 15 7" opacity=".64"/>
+                <circle cx="100" cy="100" r="84" fill="none" stroke="url(#rgStroke)" stroke-width=".55" stroke-dasharray="42 17" opacity=".38"/>
+                <g fill="#e8f7ff" opacity=".86">
+                  <path d="M100 2l3.2 6.8L100 15l-3.2-6.2z"/>
+                  <path d="M100 185l3.2 6.8L100 198l-3.2-6.2z"/>
+                  <path d="M2 100l6.8-3.2L15 100l-6.2 3.2z"/>
+                  <path d="M185 100l6.8-3.2L198 100l-6.2 3.2z"/>
+                </g>
+              </g>
+              <g class="retry-rot retry-rot--inner">
+                <circle cx="100" cy="100" r="70" fill="none" stroke="url(#rgStroke)" stroke-width="1.05" stroke-dasharray="118 28 62 28" opacity=".8"/>
+                <circle cx="100" cy="100" r="63" fill="none" stroke="#bfe4ff" stroke-width=".55" stroke-dasharray="1.3 8.5" opacity=".5"/>
+                <!-- 六出霜枝：贴着内环旋转，像雪纹在光里慢慢转 -->
+                <g fill="none" stroke="url(#rgStroke)" stroke-width=".85" stroke-linecap="round" opacity=".76">
+                  <g id="rgArm">
+                    <path d="M100 40V58M100 46l-5-4M100 46l5-4M100 52l-3.6-2.8M100 52l3.6-2.8"/>
+                  </g>
+                  <use href="#rgArm" transform="rotate(60 100 100)"/>
+                  <use href="#rgArm" transform="rotate(120 100 100)"/>
+                  <use href="#rgArm" transform="rotate(180 100 100)"/>
+                  <use href="#rgArm" transform="rotate(240 100 100)"/>
+                  <use href="#rgArm" transform="rotate(300 100 100)"/>
+                </g>
+              </g>
+              <!-- 中心的回流雪印：两枚相追的弧光，轻轻提示“再落一次” -->
+              <g class="retry-arrows" transform="translate(100 100)">
+                <g class="retry-arrow-set">
+                  <path d="M -25 -27 A 37 37 0 0 1 37 7" fill="none" stroke="url(#rgArrow)" stroke-width="2.1" stroke-linecap="round"/>
+                  <path d="M33 -5 L43 12 L24 12 Z" fill="#d9f0ff" opacity=".95"/>
+                </g>
+                <g class="retry-arrow-set" transform="rotate(180)">
+                  <path d="M -25 -27 A 37 37 0 0 1 37 7" fill="none" stroke="url(#rgArrow)" stroke-width="2.1" stroke-linecap="round"/>
+                  <path d="M33 -5 L43 12 L24 12 Z" fill="#d9f0ff" opacity=".95"/>
+                </g>
+              </g>
+              <g class="retry-core">
+                <g fill="none" stroke="#f5fcff" stroke-width=".8" stroke-linecap="round" opacity=".94">
+                  <path d="M100 91v18M92.2 95.5l15.6 9M107.8 95.5l-15.6 9"/>
+                </g>
+                <circle cx="100" cy="100" r="2.3" fill="#fffdf5"/>
+              </g>
+            </svg>
+            <span class="retry-glint retry-glint--a"></span>
+            <span class="retry-glint retry-glint--b"></span>
+            <span class="retry-glint retry-glint--c"></span>
           </span>
-          <button id="refresh-cta" class="refresh-cta" type="button" tabindex="-1">
-            <span class="refresh-cta__text" id="cta-text"></span>
-            <span class="refresh-cta__icon" aria-hidden="true">
-              <svg viewBox="0 0 28 28" fill="none">
-                <path d="M23.2 14a9.2 9.2 0 1 1-2.7-6.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
-                <path d="M23.4 4.8v4.9h-4.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M14 10.1v7.8M10.6 12.1l6.8 3.8M17.4 12.1l-6.8 3.8" stroke="currentColor" stroke-width=".75" stroke-linecap="round" opacity=".62"/>
-              </svg>
-            </span>
-          </button>
-          <span class="cta-foot" id="cta-foot" aria-hidden="true">LET IT SNOW AGAIN</span>
-        </div>
+          <span class="retry-copy">
+            <span class="retry-line" id="retry-line">雪还没落到这里，再等一场吧</span>
+            <span class="retry-hint" id="retry-hint">轻触雪花，让雪重新落下</span>
+          </span>
+        </button>
       </section>
 
-      <!-- 结果二：表白页面 -->
-      <section id="success-scene" class="scene success-scene" hidden aria-label="表白页面">
+      <!-- 表白页：六个无边框字灵悬在风里；亲手把「我」「喜欢」「你」放进雪光，拼成一句话。 -->
+      <section id="love-scene" class="scene love-scene" hidden aria-label="雪夜来信 · 把心里的话放进雪光里">
         <div class="love-aura" aria-hidden="true"></div>
 
-        <svg id="threads" class="threads" aria-hidden="true">
+        <svg id="love-threads" class="love-threads" aria-hidden="true">
           <defs>
-            <linearGradient id="thread-grad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#dbeeff" stop-opacity=".08"/>
-              <stop offset=".45" stop-color="#d3ecff" stop-opacity=".34"/>
-              <stop offset="1" stop-color="#eef9ff" stop-opacity=".8"/>
+            <linearGradient id="threadGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e2f3ff" stop-opacity=".04"/>
+              <stop offset=".3" stop-color="#d4ecff" stop-opacity=".34"/>
+              <stop offset=".72" stop-color="#eaf8ff" stop-opacity=".62"/>
+              <stop offset="1" stop-color="#f8fdff" stop-opacity=".88"/>
             </linearGradient>
-            <filter id="thread-glow" x="-80%" y="-20%" width="260%" height="140%">
-              <feGaussianBlur stdDeviation="2.6" result="b"/>
-              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-            </filter>
-            <filter id="thread-glow-strong" x="-80%" y="-20%" width="260%" height="140%">
-              <feGaussianBlur stdDeviation="5" result="b"/>
-              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-            </filter>
           </defs>
-          <g id="thread-paths"></g>
-          <g id="thread-sparks"></g>
+          <g id="thread-glow-group"></g>
+          <g id="thread-line-group"></g>
         </svg>
 
-        <div id="love-stage" class="love-stage" aria-hidden="true">
-          <div class="love-rail" id="love-rail"></div>
-          <div class="anchor" data-anchor="0"><span class="anchor__halo"></span><span class="anchor__ring"></span><span class="anchor__core"></span></div>
-          <div class="anchor" data-anchor="1"><span class="anchor__halo"></span><span class="anchor__ring"></span><span class="anchor__core"></span></div>
-          <div class="anchor" data-anchor="2"><span class="anchor__halo"></span><span class="anchor__ring"></span><span class="anchor__core"></span></div>
-          <div class="connector" data-connector="0"></div>
-          <div class="connector" data-connector="1"></div>
+        <div id="slot-layer" class="slot-layer" aria-hidden="true">
+          <div class="slot" data-slot="0">
+            <span class="slot__halo"></span><span class="slot__ring"></span>
+            <svg class="slot__sigil" viewBox="0 0 40 40" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-width=".85" stroke-linecap="round">
+                <path d="M20 5v30M7 12.5l26 15M33 12.5L7 27.5"/>
+                <path d="M20 8.5l-2.4-2.2M20 8.5l2.4-2.2M20 31.5l-2.4 2.2M20 31.5l2.4 2.2M11.4 17.2l-3.1-.7M11.4 17.2l-.7-3.1M28.6 22.8l3.1.7M28.6 22.8l.7 3.1M28.6 17.2l3.1-.7M28.6 17.2l.7-3.1M11.4 22.8l-3.1.7M11.4 22.8l-.7 3.1"/>
+                <circle cx="20" cy="20" r="2.1" fill="currentColor" stroke="none"/>
+              </g>
+            </svg>
+          </div>
+          <div class="slot" data-slot="1">
+            <span class="slot__halo"></span><span class="slot__ring"></span>
+            <svg class="slot__sigil" viewBox="0 0 40 40" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-width=".85" stroke-linecap="round">
+                <path d="M20 5v30M7 12.5l26 15M33 12.5L7 27.5"/>
+                <path d="M20 8.5l-2.4-2.2M20 8.5l2.4-2.2M20 31.5l-2.4 2.2M20 31.5l2.4 2.2M11.4 17.2l-3.1-.7M11.4 17.2l-.7-3.1M28.6 22.8l3.1.7M28.6 22.8l.7 3.1M28.6 17.2l3.1-.7M28.6 17.2l.7-3.1M11.4 22.8l-3.1.7M11.4 22.8l-.7 3.1"/>
+                <circle cx="20" cy="20" r="2.1" fill="currentColor" stroke="none"/>
+              </g>
+            </svg>
+          </div>
+          <div class="slot" data-slot="2">
+            <span class="slot__halo"></span><span class="slot__ring"></span>
+            <svg class="slot__sigil" viewBox="0 0 40 40" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-width=".85" stroke-linecap="round">
+                <path d="M20 5v30M7 12.5l26 15M33 12.5L7 27.5"/>
+                <path d="M20 8.5l-2.4-2.2M20 8.5l2.4-2.2M20 31.5l-2.4 2.2M20 31.5l2.4 2.2M11.4 17.2l-3.1-.7M11.4 17.2l-.7-3.1M28.6 22.8l3.1.7M28.6 22.8l.7 3.1M28.6 17.2l3.1-.7M28.6 17.2l.7-3.1M11.4 22.8l-3.1.7M11.4 22.8l-.7 3.1"/>
+                <circle cx="20" cy="20" r="2.1" fill="currentColor" stroke="none"/>
+              </g>
+            </svg>
+          </div>
         </div>
 
-        <div id="charm-layer" class="charm-layer"></div>
+        <svg id="love-links" class="love-links" aria-hidden="true">
+          <defs>
+            <linearGradient id="linkGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#f3fbff" stop-opacity=".1"/>
+              <stop offset=".24" stop-color="#d9f1ff" stop-opacity=".76"/>
+              <stop offset=".55" stop-color="#ffffff" stop-opacity=".95"/>
+              <stop offset=".8" stop-color="#c5e7ff" stop-opacity=".74"/>
+              <stop offset="1" stop-color="#f3fbff" stop-opacity=".1"/>
+            </linearGradient>
+          </defs>
+          <g class="link-group" data-link="0">
+            <path class="link link--glow" pathLength="1" fill="none"/>
+            <path class="link link--base" pathLength="1" fill="none"/>
+            <path class="link link--shimmer" pathLength="1" fill="none"/>
+          </g>
+          <g class="link-group" data-link="1">
+            <path class="link link--glow" pathLength="1" fill="none"/>
+            <path class="link link--base" pathLength="1" fill="none"/>
+            <path class="link link--shimmer" pathLength="1" fill="none"/>
+          </g>
+        </svg>
 
-        <p id="love-hint" class="love-hint" aria-live="polite"></p>
+        <div id="charm-layer" class="charm-layer">
+          <button class="charm" data-charm="wo" type="button" style="--i:0" aria-label="我。拖进雪光，或按回车放置">
+            <span class="charm__halo" aria-hidden="true"></span>
+            <span class="charm__frost" aria-hidden="true"></span>
+            <span class="charm__glyph">我</span>
+          </button>
+          <button class="charm" data-charm="deng" type="button" style="--i:1" aria-label="等。冬夜里的一个意象，不属于这句话">
+            <span class="charm__halo" aria-hidden="true"></span>
+            <span class="charm__frost" aria-hidden="true"></span>
+            <span class="charm__glyph">等</span>
+          </button>
+          <button class="charm" data-charm="xue" type="button" style="--i:2" aria-label="雪。冬夜里的一个意象，不属于这句话">
+            <span class="charm__halo" aria-hidden="true"></span>
+            <span class="charm__frost" aria-hidden="true"></span>
+            <span class="charm__glyph">雪</span>
+          </button>
+          <button class="charm" data-charm="deng2" type="button" style="--i:3" aria-label="灯。冬夜里的一个意象，不属于这句话">
+            <span class="charm__halo" aria-hidden="true"></span>
+            <span class="charm__frost" aria-hidden="true"></span>
+            <span class="charm__glyph">灯</span>
+          </button>
+          <button class="charm" data-charm="like" type="button" style="--i:4" aria-label="喜欢。拖进雪光，或按回车放置">
+            <span class="charm__halo" aria-hidden="true"></span>
+            <span class="charm__frost" aria-hidden="true"></span>
+            <span class="charm__glyph">喜欢</span>
+          </button>
+          <button class="charm" data-charm="ni" type="button" style="--i:5" aria-label="你。拖进雪光，或按回车放置">
+            <span class="charm__halo" aria-hidden="true"></span>
+            <span class="charm__frost" aria-hidden="true"></span>
+            <span class="charm__glyph">你</span>
+          </button>
+        </div>
 
-        <div id="love-final" class="love-final">
-          <span id="love-comma" class="love-comma" aria-hidden="true">，</span>
-          <p id="love-whisper" class="love-whisper" aria-label="仅你可见">
-            <span class="whisper-char" data-whisper="0">仅</span><span class="whisper-char" data-whisper="1">你</span><span class="whisper-char" data-whisper="2">可</span><span class="whisper-char" data-whisper="3">见</span>
+        <p id="love-hint" class="love-hint" aria-hidden="true"></p>
+
+        <div id="final-line" class="final-line" aria-hidden="true">
+          <p class="final-kicker" aria-hidden="true">
+            <span class="final-kicker__rule"></span>
+            <svg class="final-kicker__star" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.4v19.2M3.7 7.2l16.6 9.6M20.3 7.2L3.7 16.8" fill="none" stroke="currentColor" stroke-width=".95" stroke-linecap="round"/>
+              <circle cx="12" cy="12" r="1.35" fill="currentColor"/>
+            </svg>
+            <span class="final-kicker__text">A LETTER FOR YOU ALONE</span>
+            <svg class="final-kicker__star final-kicker__star--tail" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.4v19.2M3.7 7.2l16.6 9.6M20.3 7.2L3.7 16.8" fill="none" stroke="currentColor" stroke-width=".95" stroke-linecap="round"/>
+              <circle cx="12" cy="12" r="1.35" fill="currentColor"/>
+            </svg>
+            <span class="final-kicker__rule final-kicker__rule--r"></span>
           </p>
-          <p id="love-footer" class="love-footer">雪落给所有人，这句话只落在你的屏幕里。</p>
+          <span class="final-main">
+            <span class="final-row final-row--a">
+              <span class="final-word" data-final="wo">我</span>
+              <span class="final-word" data-final="like"><span class="fg-char">喜</span><span class="fg-char">欢</span></span>
+              <span class="final-word" data-final="ni">你</span>
+              <span class="final-comma" aria-hidden="true">，</span>
+            </span>
+            <span class="final-row final-row--b">
+              <span class="final-whisper" aria-label="仅你可见">
+                <span class="fw-char" style="--ci:0">仅</span><span class="fw-char" style="--ci:1">你</span><span class="fw-char" style="--ci:2">可</span><span class="fw-char" style="--ci:3">见</span>
+              </span>
+            </span>
+          </span>
+          <span class="final-divider" aria-hidden="true">
+            <span class="final-divider__line"></span>
+            <span class="final-divider__diamond"></span>
+            <span class="final-divider__line final-divider__line--r"></span>
+          </span>
         </div>
-
-        <button id="replay-btn" class="replay-btn" type="button" tabindex="-1" hidden>再拼一次</button>
+        <p id="love-foot" class="love-foot">雪落给所有人，这句话只落在你的屏幕里。</p>
+        <p id="love-sr" class="sr-only" aria-live="polite"></p>
       </section>
     </main>
 
-    <!-- 冷色残光 / 雪雾淡入淡出 -->
-    <div id="veil" class="veil is-covering" aria-hidden="true">
-      <div class="veil__residue"></div>
-      <div class="veil__mist"></div>
-    </div>
+    <!-- 近景大颗雪片：在内容之上，轻度失焦，只作空气感 -->
+    <canvas id="snow-front-canvas" class="canvas canvas--front" aria-hidden="true"></canvas>
 
-    <!-- 中奖 / 第 4 次保底前的雪夜过渡 -->
-    <div id="transition" class="transition" hidden aria-hidden="true">
-      <canvas id="transition-canvas" class="transition__canvas"></canvas>
-      <div class="transition__grade"></div>
-      <div class="transition__bloom" id="transition-bloom"></div>
-    </div>
+    <!-- 初入时的深蓝夜幕：一切准备好后 0.9s 柔和退开 -->
+    <div id="veil" class="veil" aria-hidden="true"></div>
 
-    <!-- 验收台：仅 ?demo=1 时可见 -->
+    <!-- 验收台：仅 ?demo=1 时出现，不参与正常访问、不写任何本地存储 -->
     <div id="demo-root" class="demo-root" hidden>
       <button id="demo-fab" class="demo-fab" type="button" aria-label="打开验收台">
-        <span class="demo-fab__dot"></span>验收台
+        <span class="demo-fab__dot" aria-hidden="true"></span>验收台
       </button>
       <div id="demo-panel" class="demo-panel" role="dialog" aria-modal="true" aria-labelledby="demo-title" hidden>
-        <div class="demo-panel__scrim" data-demo-close></div>
-        <div class="demo-panel__sheet">
-          <header class="demo-panel__head">
+        <div class="demo-scrim" data-demo-close></div>
+        <div class="demo-sheet">
+          <header class="demo-head">
             <div>
-              <span class="demo-panel__eyebrow">LOCAL ACCEPTANCE</span>
+              <p class="demo-eyebrow">V4 · LOCAL ACCEPTANCE</p>
               <h2 id="demo-title">雪夜验收台</h2>
             </div>
             <button class="demo-close" type="button" data-demo-close aria-label="关闭验收台">×</button>
           </header>
+          <p class="demo-lead">正式访问每次独立掷骰：25% 进入表白页，75% 进入没有表白页。验收台只是强制预览，不写入任何存储，也不改变正式概率。</p>
           <p class="demo-state" id="demo-state">读取状态中…</p>
-
           <section class="demo-section">
-            <h3>三档失败页</h3>
+            <h3>没有表白页 · 三档雪境</h3>
             <div class="demo-grid demo-grid--3">
-              <button type="button" data-demo="miss1"><b>01</b><span>NOT YET</span></button>
-              <button type="button" data-demo="miss2"><b>02</b><span>CLOSER</span></button>
-              <button type="button" data-demo="miss3"><b>03</b><span>ALMOST</span></button>
+              <a class="demo-btn" href="?demo=1&amp;preview=not-yet"><b>01</b><span>NOT YET</span><small>初雪 · 小堆</small></a>
+              <a class="demo-btn" href="?demo=1&amp;preview=closer"><b>02</b><span>CLOSER</span><small>更近 · 中堆</small></a>
+              <a class="demo-btn" href="?demo=1&amp;preview=almost"><b>03</b><span>ALMOST</span><small>将落 · 大堆</small></a>
             </div>
-            <p class="demo-tip">进入第 3 档后点刷新指引，即可验收「第 4 次必中」过渡。</p>
+            <p class="demo-tip">点任一档看完整过程：字母坠落拼词 → 化成雪 → 雪堆生长 → 蓄力透亮 → 消融 → 雪地印记与刷新指引。</p>
           </section>
-
           <section class="demo-section">
-            <h3>中奖与保底</h3>
+            <h3>表白页 · 六个字灵</h3>
             <div class="demo-grid demo-grid--2">
-              <button type="button" data-demo="hit">模拟随机命中<small>含雪夜过渡 → 表白页</small></button>
-              <button type="button" data-demo="guarantee">第 4 次保底<small>含雪夜过渡 → 表白页</small></button>
+              <a class="demo-btn" href="?demo=1&amp;preview=love"><b>04</b><span>待拼 · 六字雪灵</span><small>亲手拖动 我 → 喜欢 → 你</small></a>
+              <a class="demo-btn" href="?demo=1&amp;preview=final"><b>05</b><span>完成句 · 定格</span><small>我喜欢你，仅你可见</small></a>
             </div>
           </section>
-
           <section class="demo-section">
-            <h3>表白页</h3>
+            <h3>概率与复位</h3>
             <div class="demo-grid demo-grid--2">
-              <button type="button" data-demo="puzzle">进入待拼表白页<small>6 块吊牌 / 亲手连接</small></button>
-              <button type="button" data-demo="final">直接看完成定格<small>我喜欢你，仅你可见</small></button>
+              <a class="demo-btn demo-btn--ghost" href="?demo=1"><b>↻</b><span>按真实概率重掷一次</span><small>每次 25% / 75%，独立判定</small></a>
+              <button class="demo-btn demo-btn--ghost" type="button" data-demo="state"><b>◎</b><span>刷新状态读数</span><small>当前阶段 / 音频 / 雪粒数</small></button>
             </div>
+            <p class="demo-tip">本地存储不会记录连续失败或 reached；刷新页面就是重新进入、重新掷骰。</p>
           </section>
-
-          <section class="demo-section demo-section--reset">
-            <button type="button" class="demo-reset" data-demo="reset">重置为新访客 · 清空本地进度</button>
-          </section>
-
-          <p class="demo-note">验收台只在网址带 <code>?demo=1</code> 时出现，不会出现在正式访问里；正常逻辑、概率与 localStorage 键保持不变。</p>
+          <p class="demo-note">验收台仅在网址带 <code>?demo=1</code> 时出现。正式地址永远是正常独立概率。</p>
         </div>
       </div>
     </div>
 
     <div id="sr-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
-    <noscript>
-      <div class="noscript">这场雪需要 JavaScript 才能落下。请启用浏览器的 JavaScript 后重新打开。</div>
-    </noscript>
   </div>
 
-  <script src="js/config.js"></script>
-  <script src="js/snow.js"></script>
-  <script src="js/mound.js"></script>
-  <script src="js/letters.js"></script>
-  <script src="js/transition.js"></script>
-  <script src="js/audio.js"></script>
-  <script src="js/app.js"></script>
+  <script src="v4/js/config.js"></script>
+  <script src="v4/js/util.js"></script>
+  <script src="v4/js/snow.js"></script>
+  <script src="v4/js/letters.js"></script>
+  <script src="v4/js/mound.js"></script>
+  <script src="v4/js/audio.js"></script>
+  <script src="v4/js/app.js"></script>
+  <noscript><div class="noscript">这场雪需要 JavaScript 才能落下。请启用浏览器的 JavaScript 后重新打开。</div></noscript>
 </body>
 </html>
