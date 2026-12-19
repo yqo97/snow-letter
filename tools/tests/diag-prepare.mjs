@@ -1,0 +1,10 @@
+﻿import { chromium } from 'playwright-core';
+const EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
+const browser = await chromium.launch({ executablePath: EDGE, headless: true, args: ['--use-angle=swiftshader'] });
+const page = await (await browser.newContext({viewport:{width:390,height:844}})).newPage();
+page.on('pageerror', e=>console.log('PAGEERROR',e.message));
+await page.goto('http://127.0.0.1:8765/?demo=1', {waitUntil:'domcontentloaded'});
+await page.waitForTimeout(900);
+const res = await page.evaluate(async()=>{ try { const info = await window.SnowApp.mound.prepare(1); return {ok:true, info, ready: window.SnowApp.mound.ready, srcW: window.SnowApp.mound.sourceW, tag: window.SnowApp.mound.source && window.SnowApp.mound.source.tagName}; } catch(e) { return {ok:false, err:String(e), stack:e && e.stack}; } });
+console.log(JSON.stringify(res,null,2));
+await browser.close();

@@ -1,0 +1,14 @@
+{
+  "name": "snow-confess",
+  "version": "1.0.0",
+  "private": true,
+  "description": "雪夜表白互动网页 · 纯静态 · 本地验收与 GitHub Pages 部署",
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "test": "node tools/tests/run-tests.mjs",
+    "shots": "node tools/tests/make-hero-shots.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

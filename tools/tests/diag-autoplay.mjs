@@ -1,0 +1,32 @@
+import { chromium } from 'playwright-core';
+import path from 'node:path';
+const OUT = 'G:\\dsh-workspace\\default-workspace\\snow-confess\\screenshots\\dev';
+const EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
+const browser = await chromium.launch({ executablePath: EDGE, headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--enable-webgl', '--ignore-gpu-blocklist', '--autoplay-policy=document-user-activation-required'] });
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'zh-CN' });
+await ctx.addInitScript(() => {
+  const orig = Math.random.bind(Math);
+  let n = 0;
+  Math.random = () => (n++ === 0 ? 0.99 : orig());
+});
+const page = await ctx.newPage();
+page.on('pageerror', e => console.log('PAGEERROR', e.message));
+page.on('console', m => { if (m.type() === 'error') console.log('CONSOLE', m.text()); });
+await page.goto('http://127.0.0.1:8765/', { waitUntil: 'domcontentloaded' });
+await page.waitForFunction(() => window.SnowApp && window.SnowApp.state.view === 'miss', null, { timeout: 15000 });
+await page.waitForTimeout(9200);
+const snap = async (label) => console.log(label, JSON.stringify(await page.evaluate(() => { const a = window.SnowApp; const au = a.audio; const p = au.players[au.cue ? au.cue.playerIndex : 0]; return { view: a.state.view, tier: a.state.tier, t: +a.state.timeline.toFixed(2), audioState: au.state, unlocked: au.unlocked, label: a.dom.soundLabel.textContent, cls: a.dom.soundBtn.className, cue: au.cue && { n: au.cue.name, started: au.cue.started, starting: au.cue.starting, startAt: au.cue.startAt, ct: +p.currentTime.toFixed(2), paused: p.paused, rs: p.readyState, vol: +p.volume.toFixed(2) }, autoplayTried: au._autoplayTriedFor, token: au._playToken }; })));
+await snap('after 9.2s (no gesture)');
+await page.screenshot({ path: path.join(OUT, '70-autoplay-locked.png') });
+await page.locator('#sound-btn').click();
+await page.waitForTimeout(700);
+await snap('after sound click');
+await page.screenshot({ path: path.join(OUT, '71-autoplay-unlocked.png') });
+// mute / unmute
+await page.locator('#sound-btn').click();
+await page.waitForTimeout(400);
+await snap('after mute click');
+await page.locator('#sound-btn').click();
+await page.waitForTimeout(600);
+await snap('after unmute click');
+await browser.close();

@@ -1,0 +1,284 @@
+{
+  "generatedAt": "2026-12-19T08:04:42+00:00",
+  "loudnessTargetsLUFS": {},
+  "tracks": {
+    "tier1": {
+      "sourceKey": "tier1",
+      "sourceStart": 138.34,
+      "sourceEnd": 164.5,
+      "editDuration": 26.16,
+      "fadeIn": 0.08,
+      "fadeOut": 4.5,
+      "preGainLUFS": -8.7,
+      "preGainTP": 0.3,
+      "gainDb": -6.8,
+      "limiterUsed": false,
+      "targetLUFS": -15.8,
+      "integratedLUFS": -15.8,
+      "lra": 8.1,
+      "truePeakDb": -6.3,
+      "probe": {
+        "duration": 26.16,
+        "sizeBytes": 629841,
+        "bitRate": 192611,
+        "codec": "mp3",
+        "sampleRate": 44100,
+        "channels": 2,
+        "channelLayout": "stereo",
+        "streamBitRate": 192000
+      },
+      "verification": {
+        "decodedDuration": 26.16,
+        "dropExpected": 11.74,
+        "dropDetectedFluxPeak": {
+          "t": 11.73,
+          "offset": -0.01,
+          "flux": 1.0
+        },
+        "rmsBeforeDb": -36.55,
+        "rmsAfterDb": -14.1,
+        "rmsJumpDb": 22.45
+      },
+      "relative": {
+        "drop": 11.74
+      }
+    },
+    "tier2": {
+      "sourceKey": "tier2",
+      "sourceStart": 180.42,
+      "sourceEnd": 209.0,
+      "editDuration": 28.58,
+      "fadeIn": 0.18,
+      "fadeOut": 5.0,
+      "preGainLUFS": -7.0,
+      "preGainTP": 1.3,
+      "gainDb": -7.1,
+      "limiterUsed": false,
+      "targetLUFS": -14.4,
+      "integratedLUFS": -14.4,
+      "lra": 4.0,
+      "truePeakDb": -6.2,
+      "probe": {
+        "duration": 28.58,
+        "sizeBytes": 688120,
+        "bitRate": 192615,
+        "codec": "mp3",
+        "sampleRate": 44100,
+        "channels": 2,
+        "channelLayout": "stereo",
+        "streamBitRate": 192000
+      },
+      "verification": {
+        "decodedDuration": 28.58,
+        "dropExpected": 11.8,
+        "dropDetectedFluxPeak": {
+          "t": 11.8,
+          "offset": -0.0,
+          "flux": 0.525
+        },
+        "rmsBeforeDb": -15.99,
+        "rmsAfterDb": -13.25,
+        "rmsJumpDb": 2.74
+      },
+      "relative": {
+        "drop": 11.8
+      }
+    },
+    "tier3": {
+      "sourceKey": "tier3",
+      "sourceStart": 27.46,
+      "sourceEnd": 57.0,
+      "editDuration": 29.54,
+      "fadeIn": 0.06,
+      "fadeOut": 4.5,
+      "preGainLUFS": -7.0,
+      "preGainTP": 0.9,
+      "gainDb": -5.7,
+      "limiterUsed": false,
+      "targetLUFS": -13.0,
+      "integratedLUFS": -13.0,
+      "lra": 2.6,
+      "truePeakDb": -4.5,
+      "probe": {
+        "duration": 29.54,
+        "sizeBytes": 710606,
+        "bitRate": 192445,
+        "codec": "mp3",
+        "sampleRate": 44100,
+        "channels": 2,
+        "channelLayout": "stereo",
+        "streamBitRate": 192000
+      },
+      "verification": {
+        "decodedDuration": 29.54,
+        "dropExpected": 12.08,
+        "dropDetectedFluxPeak": {
+          "t": 12.089,
+          "offset": 0.009,
+          "flux": 0.472
+        },
+        "rmsBeforeDb": -18.21,
+        "rmsAfterDb": -11.58,
+        "rmsJumpDb": 6.63,
+        "accentDetectedFluxPeak": {
+          "t": 13.017,
+          "offset": 0.007,
+          "flux": 0.513
+        }
+      },
+      "relative": {
+        "drop": 12.08,
+        "accent": 13.01
+      }
+    },
+    "arrival": {
+      "sourceKey": "golden",
+      "sourceStart": 42.38,
+      "sourceEnd": 90.6,
+      "editDuration": 48.22,
+      "fadeIn": 0.25,
+      "fadeOut": 4.5,
+      "preGainLUFS": -6.6,
+      "preGainTP": 0.8,
+      "gainDb": -8.6,
+      "limiterUsed": false,
+      "targetLUFS": -15.5,
+      "integratedLUFS": -15.5,
+      "lra": 6.9,
+      "truePeakDb": -8.1,
+      "probe": {
+        "duration": 48.22,
+        "sizeBytes": 1158878,
+        "bitRate": 192265,
+        "codec": "mp3",
+        "sampleRate": 44100,
+        "channels": 2,
+        "channelLayout": "stereo",
+        "streamBitRate": 192000
+      },
+      "verification": {
+        "decodedDuration": 48.22,
+        "bloomExpected": 3.8,
+        "bloomDetectedFluxPeak": {
+          "t": 3.808,
+          "offset": 0.008,
+          "flux": 0.485
+        },
+        "bloomPreArticulationFluxPeak": {
+          "t": 3.698,
+          "offset": -0.002,
+          "flux": 0.571
+        },
+        "bloomDetectedRmsRise": {
+          "t": 3.785,
+          "offset": -0.015,
+          "deltaDb40ms": 15.53
+        },
+        "rmsBeforeDb": -41.93,
+        "rmsAfterDb": -13.85,
+        "hushDetected": null,
+        "hushTroughDb": -57.54,
+        "hushTroughAt": 3.645
+      },
+      "relative": {
+        "bloom": 3.8,
+        "hush": 3.44
+      }
+    },
+    "finale": {
+      "sourceKey": "golden",
+      "sourceStart": 122.2,
+      "sourceEnd": 143.0,
+      "editDuration": 20.8,
+      "fadeIn": 0.06,
+      "fadeOut": 4.0,
+      "preGainLUFS": -5.7,
+      "preGainTP": 0.4,
+      "gainDb": -7.4,
+      "limiterUsed": false,
+      "targetLUFS": -13.3,
+      "integratedLUFS": -13.3,
+      "lra": 2.1,
+      "truePeakDb": -6.7,
+      "probe": {
+        "duration": 20.8,
+        "sizeBytes": 501220,
+        "bitRate": 192776,
+        "codec": "mp3",
+        "sampleRate": 44100,
+        "channels": 2,
+        "channelLayout": "stereo",
+        "streamBitRate": 192000
+      },
+      "verification": {
+        "decodedDuration": 20.8,
+        "revealVerification": [
+          {
+            "word": "我",
+            "expected": 0.505,
+            "detected": {
+              "t": 0.495,
+              "offset": -0.01,
+              "flux": 0.203
+            },
+            "rmsAfterDb": -12.02,
+            "lowDb": 42.9
+          },
+          {
+            "word": "喜欢",
+            "expected": 1.623,
+            "detected": {
+              "t": 1.623,
+              "offset": -0.0,
+              "flux": 0.201
+            },
+            "rmsAfterDb": -12.71,
+            "lowDb": 42.4
+          },
+          {
+            "word": "你",
+            "expected": 2.581,
+            "detected": {
+              "t": 2.581,
+              "offset": -0.0,
+              "flux": 0.216
+            },
+            "rmsAfterDb": -12.38,
+            "lowDb": 42.9
+          },
+          {
+            "word": "仅你可见",
+            "expected": 3.997,
+            "detected": {
+              "t": 3.997,
+              "offset": 0.0,
+              "flux": 0.362
+            },
+            "rmsAfterDb": -11.18,
+            "lowDb": 50.4
+          }
+        ],
+        "hitDetectedFluxPeak": {
+          "t": 0.066,
+          "offset": 0.006,
+          "flux": 1.0
+        }
+      },
+      "relative": {
+        "hit": 0.06,
+        "revealBeats": [
+          0.505,
+          1.623,
+          2.581,
+          3.997
+        ],
+        "revealWords": [
+          "我",
+          "喜欢",
+          "你",
+          "仅你可见"
+        ]
+      }
+    }
+  }
+}
