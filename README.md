@@ -3,7 +3,7 @@
 > 一场只落在你屏幕里的雪。
 > 表面是一次随机抽签；没中，就看字母在风雪里聚成 `NOT YET / CLOSER / ALMOST`，看雪堆在重拍里崩解升华；连续三次没中，第四次一定落进表白页——访客亲手把「我 / 喜欢 / 你」三块冰牌拖到雪地里连起来，最后「仅你可见」自己浮现。
 
-**当前状态：本地验收版已跑通并启动预览，尚未推送 GitHub Pages。** 按规格要求，等你本地看过、明确说可以之后，我再发布公开链接。
+**当前状态：已发布上线 → [https://yqo97.github.io/snow-letter/](https://yqo97.github.io/snow-letter/)**（公开仓库：[YqO97/snow-letter](https://github.com/YqO97/snow-letter)）。2026-12-19 公开地址完整回归 **17 / 17 通过**；本地预览仍保留在 `http://127.0.0.1:8765/`。发布与回滚记录见 [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)。
 
 ![预览总览](screenshots/final/contact-sheet.jpg)
 
@@ -13,6 +13,9 @@
 
 | 项目 | 地址 / 位置 |
 |---|---|
+| **正式体验（公开 · GitHub Pages）** | **https://yqo97.github.io/snow-letter/** |
+| **验收台（公开，加 `?demo=1`）** | **https://yqo97.github.io/snow-letter/?demo=1** |
+| 公开仓库（源码 / 发布记录） | <https://github.com/YqO97/snow-letter> |
 | 正式体验（本地） | **http://127.0.0.1:8765/** |
 | 验收台（本地） | **http://127.0.0.1:8765/?demo=1** |
 | 项目文件夹 | `G:\dsh-workspace\default-workspace\snow-confess` |
@@ -20,8 +23,9 @@
 | 本地服务推荐启动方式 | 双击 [`start-preview.cmd`](start-preview.cmd)；或在本目录运行 `npm run serve` |
 | 重启本地服务 | 双击 [`restart-preview.cmd`](restart-preview.cmd)；或在命令行结束占用 8765 的进程后 `npm run serve` |
 | 自动化验收 | `npm test`（需本机有 Edge 与已安装的 `playwright-core`；当前本机已装好） |
+| 公开地址冒烟验收 | `npm run test:public`（真实 HTTPS；报告 [`public-smoke-report.json`](tools/tests/public-smoke-report.json)） |
 
-> 当前预览服务只监听 `127.0.0.1:8765`，所以只在本机可访问。建议用 Edge / Chrome 打开。
+> 公开体验请直接用上面的 `https://yqo97.github.io/snow-letter/`。本地预览服务只监听 `127.0.0.1:8765`，所以只在本机可访问。建议用 Edge / Chrome 打开。
 > 想在真机手机上看：在项目目录运行 `node tools/serve.mjs 8765 0.0.0.0`，手机与电脑连同一个 Wi‑Fi，打开 `http://电脑的局域网IP:8765/`（Windows 防火墙若弹窗需允许 Node.js）。
 
 ### 声音怎么开
@@ -39,7 +43,7 @@
 
 ## 2 · 一分钟验收路线
 
-推荐直接打开验收台：**http://127.0.0.1:8765/?demo=1**（验收台只在带 `?demo=1` 时出现，正式链接没有它；它只帮你直达某档 / 模拟命中，不改变正式逻辑）。
+推荐直接打开验收台：公开 **https://yqo97.github.io/snow-letter/?demo=1**，本地 **http://127.0.0.1:8765/?demo=1**（验收台只在带 `?demo=1` 时出现，正式链接没有它；它只帮你直达某档 / 模拟命中，不改变正式逻辑）。
 
 1. **三档没中页**：点验收台的 `03 ALMOST`（或 `01 NOT YET` / `02 CLOSER`），看字母无规则落下 → 聚成英文 → 消散成光点转雪 → 雪堆从小到大 → 蓄力震颤、透亮 → 重拍消融、粒子升华、水光涟漪 → 刷新指引浮现。三次雪堆分别为小 / 中 / 大，消融逐次增强；第三档「最炸」，刷新指引最强。
 2. **第 4 次必中**：在 `03 ALMOST` 的刷新指引出现后点击它（或在验收台点「第 4 次保底」）。先看雪夜过渡（夜空 → 雪由少到密 → 雪光汇聚、短暂停住 → 绽放），再进入表白页。
@@ -117,23 +121,24 @@
 
 - 5 段 MP3 均为 192kbps CBR / 44.1kHz / stereo；总体 3.52MB。响度阶梯：tier1 −15.8 → tier2 −14.4 → tier3 −13.0 LUFS（每档 +1.4 LU），arrival −15.5，finale −13.3 LUFS；真峰值 −8.1 … −4.5 dBTP，无削波。
 - 全部文件在 [`site/assets/audio/`](site/assets/audio/)，节拍清单 [`manifest.json`](site/assets/audio/manifest.json) 是前端唯一依据；源内起止、剪辑理由、起音 / 能量 / 响度证据、复现脚本均在 [`docs/AUDIO.md`](docs/AUDIO.md) 与 `tools/audio/`。
-- 音频文件来自您本地的已转换音乐，**仅按您的授权用于本地验收**；公开到 GitHub Pages 前请确认这些录音的公开使用授权（若你需要，我也可以在上线前换成无版权 / 已授权音源）。
+- 音频文件来自您本地的已转换音乐，按您对本次项目的授权随站点公开在 GitHub Pages；这些录音的**公开传播 / 商用授权仍属于需要您确认的外部版权事项**。若后续需要下架或换曲，可替换 `site/assets/audio/` 中 5 段 MP3 并重跑音频验证与自动验收。
 
 ### 提醒与边界
 
 - 纯静态、无后端、无账号、无收集任何个人信息；除了三个带前缀的 localStorage 键之外不保存任何东西。
 - 无痕模式 / 清缓存会归零计数，这是纯静态网页的客观限制。
-- 已在 Windows Edge 159（Chromium 内核）下以 390×844、360×740、320×640、768×1024、844×390、1440×900、1920×1080 验收；手机端为 Chromium 设备仿真 + 触屏拖拽事件测试。未在真机 iOS Safari / Firefox 上实机验证（代码已避免依赖私有 API；WebGL 不可用时雪堆有 2D 回退）。
-- 音乐版权、GitHub 账号 / Pages 发布属于外部步骤：**在你确认本地满意前不会发布**。
+- 已在 Windows Edge 159（Chromium 内核）下以 390×844、360×740、320×640、768×1024、844×390、1440×900、1920×1080 验收；公开 GitHub Pages 地址上也完成了完整 17 项回归与真实 HTTPS 冒烟。手机端为 Chromium 设备仿真 + 触屏拖拽事件测试；**尚未在真机 iOS Safari / Firefox / 实体手机上实机验证**（代码已避免依赖私有 API；WebGL 不可用时雪堆有 2D 回退）。
+- 音乐版权仍属原权利人，公开使用授权需由您确认；GitHub 仓库与 Pages 已按您的「继续」发布，后续更新 / 回滚见 [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)。
 
 ---
 
 ## 4 · 验收、测试与截图
 
-- 自动验收：`npm test`。最近一次 **17 / 17 通过**（测试脚本 + 日志 + JSON 报告：`tools/tests/run-tests.mjs`、`tools/tests/last-run.log`、`tools/tests/last-report.json`，详细说明见 [`docs/QA.md`](docs/QA.md)）。
+- 自动验收：`npm test`。**本地与公开地址各跑一轮，均为 17 / 17 通过**。最新一轮 `tools/tests/last-report.json` 记录的是公开地址 `https://yqo97.github.io/snow-letter`（2026-12-19 17:30 +08）；本地那一轮保存在 `tools/tests/local-report.json`，日志为 `last-run.log` / `local-run.log`。测试脚本：`tools/tests/run-tests.mjs`；详细说明见 [`docs/QA.md`](docs/QA.md)。
+- 公开地址真实 HTTPS 冒烟：`npm run test:public` → **5 / 5 阶段通过**；72 个同源请求全部 200 / 206，0 失败、0 外链、0 页面报错。报告 [`tools/tests/public-smoke-report.json`](tools/tests/public-smoke-report.json)，截图 [`screenshots/deploy/`](screenshots/deploy/)。
 - 人工验收清单：[`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md)。
 - 干净成品截图（无验收台按钮）：[`screenshots/final/`](screenshots/final/)；总览 [`contact-sheet.jpg`](screenshots/final/contact-sheet.jpg)。
-- 多视口巡检截图：[`screenshots/viewports/`](screenshots/viewports/)；美术原始预览：[`screenshots/art/`](screenshots/art/)；自动验收截图：[`screenshots/qa/`](screenshots/qa/)。
+- 多视口巡检截图：[`screenshots/viewports/`](screenshots/viewports/)；美术原始预览：[`screenshots/art/`](screenshots/art/)；自动验收截图：[`screenshots/qa/`](screenshots/qa/)（最新一轮来自公开地址）；公开冒烟截图：[`screenshots/deploy/`](screenshots/deploy/)。
 - 音频独立验收：`tools/audio/verify_audio.py`（声学工程师交付，ALL CHECKS PASSED）；美术资产用 Pillow 读回尺寸 / alpha 自检（`docs/ART.md`）。
 
 ---
@@ -143,7 +148,7 @@
 ```text
 snow-confess/
 ├─ start-preview.cmd / restart-preview.cmd   # 一键启动 / 重启本地预览
-├─ package.json                              # npm run serve / npm test（仅测试需要 playwright-core）
+├─ package.json                              # npm run serve / test / test:public（仅测试需要 playwright-core）
 ├─ site/                                     # 可直接发布到 GitHub Pages 的纯静态目录
 │  ├─ index.html
 │  ├─ favicon.svg
@@ -156,15 +161,15 @@ snow-confess/
 │  ├─ fetch_fonts.py / make_noise.py / make_contact_sheet.py
 │  ├─ audio/                                 # 剪辑、重拍分析、波形图、独立验收脚本
 │  ├─ art/                                   # 背景绘制、雪堆 Blender 场景、后期与校验
-│  └─ tests/                                 # Playwright 自动验收 + 视口/演示诊断脚本
+│  └─ tests/                                 # Playwright 自动验收 + 公开 HTTPS 冒烟 + 视口/演示诊断脚本
 ├─ docs/
 │  ├─ ACCEPTANCE.md                          # 人工验收清单
 │  ├─ QA.md                                  # 自动化 / 视觉 / 兼容性报告
-│  ├─ DEPLOYMENT.md                          # 等你确认后的发布步骤（尚未执行）
+│  ├─ DEPLOYMENT.md                          # 已执行：发布参数、运行记录、验收与回滚
 │  ├─ AUDIO.md / ART.md                      # 音乐 / 美术来源、证据与复现
 │  └─ DESIGN_BRIEF.md                        # 制作总纲
-├─ screenshots/{final,viewports,art,qa}/
-└─ .github/workflows/pages.yml               # 已准备、未触发：确认后用它发布 site/
+├─ screenshots/{final,viewports,art,qa,deploy}/
+└─ .github/workflows/pages.yml               # 已执行：push main 自动上传 site/ 并部署 Pages
 ```
 
 ---
@@ -179,8 +184,8 @@ snow-confess/
 
 ---
 
-## 7 · 等你确认后才做的事
+## 7 · 上线后更新 / 回滚
 
-1. 你本地打开上面的地址，按 [`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md) 走一遍，告诉我需要改的文案、节奏、美术、拖拽手感或音乐。
-2. 你说「可以发布」之后，我会创建公开 GitHub 仓库，把 `main` 推上去，用已准备的 [`pages.yml`](.github/workflows/pages.yml) 发布 `site/` 到 GitHub Pages，并把**公开链接**发给你；发布后会核对路径、字体、音频 Range 加载、localStorage 域和缓存，确保与本地一致。
-3. 未得到你的确认之前，不会推送、不会公开。
+1. 公开体验：**https://yqo97.github.io/snow-letter/**；验收台加 `?demo=1`。
+2. 更新：改 `site/` 后提交到 `main`，[`pages.yml`](.github/workflows/pages.yml) 会自动重新上传 `site/` 并部署。Pages 默认缓存约 10 分钟；若没立即看到改动，可加临时 `?v=...` 查询参数或硬刷新。
+3. 回滚：在 Actions 里重新运行上一个成功部署的 commit；或 revert 后重新提交。详细发布参数、运行 ID、公开验收记录和未做的真机手测项见 [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)。

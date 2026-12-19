@@ -1,0 +1,454 @@
+{
+  "base": "https://yqo97.github.io/snow-letter",
+  "startedAt": "2026-12-19T09:31:01.805Z",
+  "stages": [
+    {
+      "name": "normal entry loads over HTTPS from GitHub Pages",
+      "ok": true,
+      "ms": 2942,
+      "navigationMs": 2942,
+      "origin": "https://yqo97.github.io",
+      "pathname": "/snow-letter/",
+      "title": "雪夜来信",
+      "view": "miss",
+      "lang": "zh-CN"
+    },
+    {
+      "name": "reached state persists on public origin and shows puzzle",
+      "ok": true,
+      "ms": 358,
+      "origin": "https://yqo97.github.io",
+      "view": "success",
+      "phase": "puzzle",
+      "reached": "true",
+      "miss": "0",
+      "done": null,
+      "charms": 6,
+      "demoVisible": true,
+      "anchors": [
+        {
+          "x": 74.09374618530273,
+          "y": 540.15625
+        },
+        {
+          "x": 195,
+          "y": 540.15625
+        },
+        {
+          "x": 315.890625,
+          "y": 540.15625
+        }
+      ],
+      "bg": "none"
+    },
+    {
+      "name": "drag 我 → 喜欢 → 你 completes 我喜欢你，仅你可见 on public site",
+      "ok": true,
+      "ms": 11784,
+      "progress": 3,
+      "phase": "complete",
+      "finalComplete": true,
+      "done": "true",
+      "lit": [
+        "wo",
+        "like",
+        "ni"
+      ],
+      "whisperOn": 4,
+      "comma": true,
+      "footer": true,
+      "finalText": "",
+      "bodyText": "雪夜来信 SNOW LETTER 雪夜有声 我 等 雪 灯 喜欢 你 轻轻拖动字牌，让喜欢落在雪光里 ， 仅 你 可 见 雪落给所有人，这句话只落在你的屏幕里。 再拼一次 验收台 我喜欢你，仅你可见。"
+    },
+    {
+      "name": "reload keeps completed success state",
+      "ok": true,
+      "ms": 2003,
+      "view": "success",
+      "phase": "complete",
+      "finalComplete": true,
+      "done": "true",
+      "demoHidden": true
+    },
+    {
+      "name": "all live requests succeeded, same-origin only, no page errors",
+      "ok": true,
+      "ms": 0,
+      "total": 72,
+      "sameOrigin200": 68,
+      "failed": 0,
+      "external": 0,
+      "pageErrors": 0,
+      "consoleErrors": 0
+    }
+  ],
+  "ok": true,
+  "finishedAt": "2026-12-19T09:31:18.894Z",
+  "elapsedSec": 18,
+  "responses": [
+    {
+      "url": "/",
+      "status": 200,
+      "ct": "text/html; charset=utf-8"
+    },
+    {
+      "url": "/assets/fonts/fonts.css",
+      "status": 200,
+      "ct": "text/css; charset=utf-8"
+    },
+    {
+      "url": "/css/main.css",
+      "status": 200,
+      "ct": "text/css; charset=utf-8"
+    },
+    {
+      "url": "/js/transition.js",
+      "status": 200,
+      "ct": "application/javascript; charset=utf-8"
+    },
+    {
+      "url": "/js/audio.js",
+      "status": 200,
+      "ct": "application/javascript; charset=utf-8"
+    },
+    {
+      "url": "/js/app.js",
+      "status": 200,
+      "ct": "application/javascript; charset=utf-8"
+    },
+    {
+      "url": "/js/config.js",
+      "status": 200,
+      "ct": "application/javascript; charset=utf-8"
+    },
+    {
+      "url": "/js/snow.js",
+      "status": 200,
+      "ct": "application/javascript; charset=utf-8"
+    },
+    {
+      "url": "/js/mound.js",
+      "status": 200,
+      "ct": "application/javascript; charset=utf-8"
+    },
+    {
+      "url": "/js/letters.js",
+      "status": 200,
+      "ct": "application/javascript; charset=utf-8"
+    },
+    {
+      "url": "/assets/fonts/cormorant-garamond-600-roman.woff",
+      "status": 200,
+      "ct": "font/woff"
+    },
+    {
+      "url": "/assets/fonts/noto-serif-sc-600-roman.woff",
+      "status": 200,
+      "ct": "font/woff"
+    },
+    {
+      "url": "/assets/fonts/noto-serif-sc-400-roman.woff",
+      "status": 200,
+      "ct": "font/woff"
+    },
+    {
+      "url": "/assets/audio/manifest.json",
+      "status": 200,
+      "ct": "application/json; charset=utf-8"
+    },
+    {
+      "url": "/assets/fonts/cormorant-garamond-500-roman.woff",
+      "status": 200,
+      "ct": "font/woff"
+    },
+    {
+      "url": "/assets/fonts/ma-shan-zheng-400-roman.woff",
+      "status": 200,
+      "ct": "font/woff"
+    },
+    {
+      "url": "/assets/img/frost-noise.png",
+      "status": 200,
+      "ct": "image/png"
+    },
+    {
+      "url": "/assets/img/mound-1.png",
+      "status": 200,
+      "ct": "image/png"
+    },
+    {
+      "url": "/assets/img/bg-love-landscape.webp",
+      "status": 200,
+      "ct": "image/webp"
+    },
+    {
+      "url": "/assets/img/bg-miss-landscape.webp",
+      "status": 200,
+      "ct": "image/webp"
+    },
+    {
+      "url": "/assets/img/bg-miss-portrait.webp",
+      "status": 200,
+      "ct": "image/webp"
+    },
+    {
+      "url": "/assets/img/bg-love-portrait.webp",
+      "status": 200,
+      "ct": "image/webp"
+    },
+    {
+      "url": "/assets/audio/tier1.mp3",
+      "status": 206,
+      "ct": "audio/mp3"
+    },
+    {
+      "url": "/assets/fonts/cormorant-garamond-400-italic.woff",
+      "status": 200,
+      "ct": "font/woff"
+    },
+    {
+      "url": "/favicon.svg",
+      "status": 200,
+      "ct": "image/svg+xml"
+    },
+    {
+      "url": "/?demo=1",
+      "status": 200,
+      "ct": "text/html; charset=utf-8"
+    },
+    {
+      "url": "/assets/fonts/fonts.css",
+      "status": 200,
+      "ct": "text/css; charset=utf-8"
+    },
+    {
+      "url": "/css/main.css",
+      "status": 200,
+      "ct": "text/css; charset=utf-8"
+    },
+    {
+      "url": "/js/config.js",
+      "status": 200,
+      "ct": "application/javascript; charset=utf-8"
+    },
+    {
+      "url": "/js/snow.js",
+      "status": 200,
+      "ct": "application/javascript; charset=utf-8"
+    },
+    {
+      "url": "/js/mound.js",
+      "status": 200,
+      "ct": "application/javascript; charset=utf-8"
+    },
+    {
+      "url": "/js/letters.js",
+      "status": 200,
+      "ct": "application/javascript; charset=utf-8"
+    },
+    {
+      "url": "/js/transition.js",
+      "status": 200,
+      "ct": "application/javascript; charset=utf-8"
+    },
+    {
+      "url": "/js/audio.js",
+      "status": 200,
+      "ct": "application/javascript; charset=utf-8"
+    },
+    {
+      "url": "/js/app.js",
+      "status": 200,
+      "ct": "application/javascript; charset=utf-8"
+    },
+    {
+      "url": "/assets/fonts/noto-serif-sc-400-roman.woff",
+      "status": 200,
+      "ct": "font/woff"
+    },
+    {
+      "url": "/assets/fonts/noto-serif-sc-600-roman.woff",
+      "status": 200,
+      "ct": "font/woff"
+    },
+    {
+      "url": "/assets/fonts/ma-shan-zheng-400-roman.woff",
+      "status": 200,
+      "ct": "font/woff"
+    },
+    {
+      "url": "/assets/fonts/cormorant-garamond-400-italic.woff",
+      "status": 200,
+      "ct": "font/woff"
+    },
+    {
+      "url": "/assets/fonts/cormorant-garamond-500-roman.woff",
+      "status": 200,
+      "ct": "font/woff"
+    },
+    {
+      "url": "/assets/fonts/cormorant-garamond-600-roman.woff",
+      "status": 200,
+      "ct": "font/woff"
+    },
+    {
+      "url": "/assets/img/frost-noise.png",
+      "status": 200,
+      "ct": "image/png"
+    },
+    {
+      "url": "/favicon.svg",
+      "status": 200,
+      "ct": "image/svg+xml"
+    },
+    {
+      "url": "/assets/audio/manifest.json",
+      "status": 200,
+      "ct": "application/json; charset=utf-8"
+    },
+    {
+      "url": "/assets/img/bg-love-portrait.webp",
+      "status": 200,
+      "ct": "image/webp"
+    },
+    {
+      "url": "/assets/img/bg-love-landscape.webp",
+      "status": 200,
+      "ct": "image/webp"
+    },
+    {
+      "url": "/assets/audio/finale.mp3",
+      "status": 206,
+      "ct": "audio/mp3"
+    },
+    {
+      "url": "/assets/audio/arrival.mp3",
+      "status": 206,
+      "ct": "audio/mp3"
+    },
+    {
+      "url": "/favicon.svg",
+      "status": 200,
+      "ct": "image/svg+xml"
+    },
+    {
+      "url": "/",
+      "status": 200,
+      "ct": "text/html; charset=utf-8"
+    },
+    {
+      "url": "/assets/fonts/fonts.css",
+      "status": 200,
+      "ct": "text/css; charset=utf-8"
+    },
+    {
+      "url": "/css/main.css",
+      "status": 200,
+      "ct": "text/css; charset=utf-8"
+    },
+    {
+      "url": "/js/config.js",
+      "status": 200,
+      "ct": "application/javascript; charset=utf-8"
+    },
+    {
+      "url": "/js/snow.js",
+      "status": 200,
+      "ct": "application/javascript; charset=utf-8"
+    },
+    {
+      "url": "/js/mound.js",
+      "status": 200,
+      "ct": "application/javascript; charset=utf-8"
+    },
+    {
+      "url": "/js/letters.js",
+      "status": 200,
+      "ct": "application/javascript; charset=utf-8"
+    },
+    {
+      "url": "/js/transition.js",
+      "status": 200,
+      "ct": "application/javascript; charset=utf-8"
+    },
+    {
+      "url": "/js/audio.js",
+      "status": 200,
+      "ct": "application/javascript; charset=utf-8"
+    },
+    {
+      "url": "/js/app.js",
+      "status": 200,
+      "ct": "application/javascript; charset=utf-8"
+    },
+    {
+      "url": "/assets/fonts/noto-serif-sc-400-roman.woff",
+      "status": 200,
+      "ct": "font/woff"
+    },
+    {
+      "url": "/assets/fonts/noto-serif-sc-600-roman.woff",
+      "status": 200,
+      "ct": "font/woff"
+    },
+    {
+      "url": "/assets/fonts/ma-shan-zheng-400-roman.woff",
+      "status": 200,
+      "ct": "font/woff"
+    },
+    {
+      "url": "/assets/fonts/cormorant-garamond-400-italic.woff",
+      "status": 200,
+      "ct": "font/woff"
+    },
+    {
+      "url": "/assets/fonts/cormorant-garamond-500-roman.woff",
+      "status": 200,
+      "ct": "font/woff"
+    },
+    {
+      "url": "/assets/fonts/cormorant-garamond-600-roman.woff",
+      "status": 200,
+      "ct": "font/woff"
+    },
+    {
+      "url": "/assets/img/frost-noise.png",
+      "status": 200,
+      "ct": "image/png"
+    },
+    {
+      "url": "/favicon.svg",
+      "status": 200,
+      "ct": "image/svg+xml"
+    },
+    {
+      "url": "/assets/audio/manifest.json",
+      "status": 200,
+      "ct": "application/json; charset=utf-8"
+    },
+    {
+      "url": "/assets/img/bg-love-portrait.webp",
+      "status": 200,
+      "ct": "image/webp"
+    },
+    {
+      "url": "/assets/img/bg-love-landscape.webp",
+      "status": 200,
+      "ct": "image/webp"
+    },
+    {
+      "url": "/assets/audio/finale.mp3",
+      "status": 206,
+      "ct": "audio/mp3"
+    },
+    {
+      "url": "/favicon.svg",
+      "status": 200,
+      "ct": "image/svg+xml"
+    }
+  ],
+  "failures": [],
+  "external": [],
+  "pageErrors": [],
+  "consoleErrors": []
+}

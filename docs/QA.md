@@ -1,34 +1,43 @@
 # 验收与测试报告 · 雪夜来信
 
 - 日期：2026-12-19（Asia/Shanghai）
-- 版本：本地验收版 1.0（尚未部署 GitHub Pages）
-- 测试环境：Windows；Microsoft Edge 159.0.4402.55（Chromium 内核，headless + ANGLE/D3D11 硬件渲染）；Node.js v26.14.0；`playwright-core@1.66.1`；页面由零依赖静态服务器 `tools/serve.mjs` 提供（`http://127.0.0.1:8765`）。
-- 复现命令：在 `snow-confess` 下先确保本地服务运行（`npm run serve`），再 `npm test`。
-- 机器可读结果：[`tools/tests/last-report.json`](../tools/tests/last-report.json) · 终端记录：[`tools/tests/last-run.log`](../tools/tests/last-run.log)
+- 版本：公开部署版 1.0（GitHub Pages：<https://yqo97.github.io/snow-letter/>）
+- 测试环境：Windows；Microsoft Edge 159.0.4402.55（Chromium 内核，headless + ANGLE/D3D11 硬件渲染）；Node.js v26.14.0；`playwright-core@1.66.1`；最新一轮页面由 **GitHub Pages 公开 HTTPS** 提供（`https://yqo97.github.io/snow-letter`），本地静态服务器 `http://127.0.0.1:8765` 的结果另存。
+- 复现命令：本地先 `npm run serve`，再 `npm test`；公开地址在 PowerShell 里设 `$env:SNOW_URL='https://yqo97.github.io/snow-letter'` 后 `npm test`；公开冒烟 `npm run test:public`。
+- 机器可读结果：公开 [`tools/tests/last-report.json`](../tools/tests/last-report.json)、公开终端记录 [`tools/tests/last-run.log`](../tools/tests/last-run.log)、本地 [`tools/tests/local-report.json`](../tools/tests/local-report.json) / [`tools/tests/local-run.log`](../tools/tests/local-run.log)、公开冒烟 [`tools/tests/public-smoke-report.json`](../tools/tests/public-smoke-report.json)
 
 ## 1 · 自动验收结果
 
-**17 / 17 通过（ALL TESTS PASSED）**
+**17 / 17 通过（ALL TESTS PASSED）** —— 最新一轮 `base=https://yqo97.github.io/snow-letter`（2026-12-19T09:30:26Z，即 17:30 +08）；此前本地 `base=http://127.0.0.1:8765` 也跑过一轮 17/17。下表是**公开地址轮次**的耗时。
 
 | # | 用例 | 耗时 | 结果 |
 |---|---|---:|---|
-| 1 | `Math.random = 0.2499` → 命中表白页；键名 / 值正确 | 1.4s | ✓ |
-| 2 | `Math.random = 0.25` → 不中第 1 档（严格 `< 0.25` 才命中） | 0.7s | ✓ |
-| 3 | 连续 3 次不中递增 1→2→3，手动刷新第 4 次必中并保持表白页 | 8.0s | ✓ |
-| 4 | 点击刷新指引连续重判：`NOT YET` → `CLOSER` → `ALMOST` → 第 4 次保底过渡 | 12.9s | ✓ |
-| 5 | 6 块吊牌完整、布局不溢出、无验收痕迹 | 2.1s | ✓ |
-| 6 | 错牌 / 错序 / 远投均不推进，轻柔提示后回位；正确拖拽 `我→喜欢→你` 完成显现 | 19.4s | ✓ |
-| 7 | 完成态刷新保持 + 再拼一次 + 键盘放置可用 + 无外部请求 | 9.9s | ✓ |
-| 8 | 自动播放被拦截 → 轻触「开启声音」后从当前时间点对齐播放；可静音 / 恢复 | 4.8s | ✓ |
-| 9 | 声音锁定状态下点击刷新指引即可解锁，进入下一档时保持解锁（同文档重入） | 9.1s | ✓ |
-| 10 | 演示台「模拟中奖」走雪夜过渡；「第 4 次保底」用更强过渡；正常链接无验收入口 | 18.2s | ✓ |
-| 11 | 字体与图片资源全量自托管；无外链、无 404；标题 / 页面不包含现实个人信息 | 1.8s | ✓ |
-| 12 | 布局断言 390×844：6 吊牌 / 锚点 / 最全完成句均不出界、不重叠关键控件 | 1.1s | ✓ |
-| 13 | 布局断言 360×740 | 1.1s | ✓ |
-| 14 | 布局断言 320×640 | 1.1s | ✓ |
-| 15 | 布局断言 1440×900 | 1.6s | ✓ |
-| 16 | 布局断言 1920×1080 | 1.9s | ✓ |
-| 17 | 布局断言 844×390（手机横屏） | 1.4s | ✓ |
+| 1 | `Math.random = 0.2499` → 命中表白页；键名 / 值正确 | 2.4s | ✓ |
+| 2 | `Math.random = 0.25` → 不中第 1 档（严格 `< 0.25` 才命中） | 3.1s | ✓ |
+| 3 | 连续 3 次不中递增 1→2→3，手动刷新第 4 次必中并保持表白页 | 11.0s | ✓ |
+| 4 | 点击刷新指引连续重判：`NOT YET` → `CLOSER` → `ALMOST` → 第 4 次保底过渡 | 14.2s | ✓ |
+| 5 | 6 块吊牌完整、布局不溢出、无验收痕迹 | 3.7s | ✓ |
+| 6 | 错牌 / 错序 / 远投均不推进，轻柔提示后回位；正确拖拽 `我→喜欢→你` 完成显现 | 20.1s | ✓ |
+| 7 | 完成态刷新保持 + 再拼一次 + 键盘放置可用 + 无外部请求 | 11.1s | ✓ |
+| 8 | 自动播放被拦截 → 轻触「开启声音」后从当前时间点对齐播放；可静音 / 恢复 | 6.3s | ✓ |
+| 9 | 声音锁定状态下点击刷新指引即可解锁，进入下一档时保持解锁（同文档重入） | 12.5s | ✓ |
+| 10 | 演示台「模拟中奖」走雪夜过渡；「第 4 次保底」用更强过渡；正常链接无验收入口 | 19.6s | ✓ |
+| 11 | 字体与图片资源全量自托管；无外链、无 404；标题 / 页面不包含现实个人信息 | 4.0s | ✓ |
+| 12 | 布局断言 390×844：6 吊牌 / 锚点 / 最全完成句均不出界、不重叠关键控件 | 2.6s | ✓ |
+| 13 | 布局断言 360×740 | 2.5s | ✓ |
+| 14 | 布局断言 320×640 | 2.8s | ✓ |
+| 15 | 布局断言 1440×900 | 2.6s | ✓ |
+| 16 | 布局断言 1920×1080 | 3.2s | ✓ |
+| 17 | 布局断言 844×390（手机横屏） | 2.3s | ✓ |
+
+### 公开 GitHub Pages 验收（2026-12-19）
+
+- Pages 由 GitHub Actions 部署：workflow run **50469787463**（push 事件，`ccf6c01`）completed / success；完整步骤为 Checkout → Setup Pages → Upload static site artifact → Deploy to GitHub Pages；Pages deployment id **8684709688**。详见 [`docs/DEPLOYMENT.md`](DEPLOYMENT.md)。
+- 首页 `GET https://yqo97.github.io/snow-letter/` → **HTTP 200**、`text/html; charset=utf-8`、`Server: GitHub.com`、标题 `雪夜来信`。`css/main.css`、`js/app.js`、`assets/fonts/fonts.css`、favicon、manifest、背景、雪堆、5 个 MP3 的 HEAD / GET 均为 200。
+- 音频 Range：5 个文件对 `Range: bytes=1000-2023` 均返回 **HTTP 206**、`Content-Type: audio/mp3`、`Content-Range` 正确、响应体 1024 字节；完整回归和公开冒烟中的实际播放也成功。
+- 公开真实 HTTPS 冒烟 [`tools/tests/public-smoke.mjs`](../tools/tests/public-smoke.mjs)：**5 / 5 阶段通过**，约 18 秒；`location.origin=https://yqo97.github.io`、`pathname=/snow-letter/`；`?demo=1` 验收台可见；真实鼠标拖拽 `我 → 喜欢 → 你` 完成，刷新后仍为 complete；共 72 个请求（200 / 206）、**0 失败、0 外链、0 页面报错、0 console error**。报告 [`public-smoke-report.json`](../tools/tests/public-smoke-report.json)，截图 [`screenshots/deploy/`](../screenshots/deploy/)。
+- 公开轮次回归重拍了 [`screenshots/qa/`](../screenshots/qa/) 下的自动验收截图；重新部署前后 `site/` 文件内容未改。
+- **未做 / 保留提醒**：没有实体手机 / iOS Safari / Firefox 真机手测，也没有人工无痕窗口手测；手机端结论来自 Chromium 设备仿真 + 触屏事件，详见第 4 节。
 
 ### 测试实现要点（不是只测“能点”）
 
@@ -76,15 +85,16 @@
 
 ## 4 · 未覆盖 / 已知限制（如实说明）
 
-1. **浏览器实机**：本机只有 Edge / Chromium 自动化验证；没有真机 iOS Safari、Firefox、Android 实机。代码用标准 Pointer Events / WebGL1 / Canvas 2D / CSS 自定义属性，没有私有 API；如你希望在发布前重点验证 Safari，请告诉我或直接部署后在真机复测。
+1. **浏览器实机**：本机只有 Edge / Chromium 自动化验证；没有真机 iOS Safari、Firefox、Android 实机。代码用标准 Pointer Events / WebGL1 / Canvas 2D / CSS 自定义属性，没有私有 API；公开地址已部署，如需重点验证 Safari，可直接在真机打开复测。
 2. **人工听感**：自动化只能核对音频时间、响度、显隐与拍点偏移；三首曲目与雪夜 / 表白氛围的听感匹配度，请你实际试听后在验收中确认（可以随时换歌或换段落，`manifest.json` 与 `tools/audio/build_audio.py` 支持重建）。
-3. **音乐公开授权**：曲目来自你本地 `G:\MUSIC2` 并在你授权下使用；GitHub Pages 公开前的录音公开授权请你确认（这是外部版权事项，不属于技术 QA）。
+3. **音乐公开授权**：曲目来自你本地 `G:\MUSIC2` 并在你授权下使用；用户说「继续吧」后已随站点公开发布。录音的公开传播 / 商用授权仍属需要用户确认的外部版权事项，不属于技术 QA；若要下架或换曲，替换 `site/assets/audio/` 中 5 段并重跑验证即可。
 4. **持久化范围**：纯静态 localStorage；无痕 / 清缓存 / 换浏览器 / 换设备会回到新访客状态，这是规格已接受的客观限制。`done` 为额外键；`reached` 是永久保持的关键，不受 `done` 影响。
 5. **后台标签页**：浏览器会节流后台 rAF，计时以页面时钟为准，切回后可能直接跳过中间画面；这是正常浏览器行为，不影响正常前台体验。
 6. **演示台**：仅 `?demo=1` 出现；自动化演示中「模拟随机命中」是强制命中演示，正式入口仍是 25% 随机 + 第 4 次保底（边界与序列已自动测）。
 7. **音效**：除 5 首背景音乐外，另有很轻的 WebAudio 合成音效（落定冰晶轻响、断线柔响、消融 / 定格泛音）；它们不依赖外部文件，且和音乐一起受静音 / 解锁状态控制。若你希望完全关闭 SFX，可以再改。
-8. **文件体积**：站点 7.78MB；首屏会用到的资源约 1–2MB，外加按需加载的音频 / 雪堆。GitHub Pages 带宽足够；如果希望更小可以再转 AVIF / 压缩音频，但会牺牲一点画质 / 听感。
+8. **文件体积 / 公开网络**：站点 7.78MB；首屏会用到的资源约 1–2MB，外加按需加载的音频 / 雪堆。公开 GitHub Pages 能正常提供 206 分段音频；本机到 GitHub Pages/Fastly 的延迟会波动（发布时曾观察到偶发 7–25 秒 TTFB），重试 / 等待后恢复。如果希望更小可以再转 AVIF / 压缩音频，但会牺牲一点画质 / 听感。
 
 ## 5 · 变更记录
 
-- 2026-12-19：完成本地验收版；接入 4 张背景、3 张雪堆、5 段音频与 manifest、本地字体；实现完整状态机 / 三档时间轴 / 粒子消融 / 过渡 / 6 吊牌拖拽与键盘 / 严格显现 / 持久化 / 验收台 / 自动播放解锁；自动验收 17/17 通过；生成最终截图与记录。**未推送 GitHub Pages**。
+- 2026-12-19：完成本地验收版；接入 4 张背景、3 张雪堆、5 段音频与 manifest、本地字体；实现完整状态机 / 三档时间轴 / 粒子消融 / 过渡 / 6 吊牌拖拽与键盘 / 严格显现 / 持久化 / 验收台 / 自动播放解锁；本地自动验收 17/17 通过；生成最终截图与记录（当时尚未推送）。
+- 2026-12-19（发布）：用户说「继续吧」；创建公开仓库 `YqO97/snow-letter`，提交 `ccf6c01` 并由 GitHub Actions run 50469787463 部署成功。公开地址完整回归 **17/17**（报告 base 为公开 URL），真实 HTTPS 冒烟 **5/5**（72 请求全成功）；回写文档与公开运行证据，`site/` 未改。
